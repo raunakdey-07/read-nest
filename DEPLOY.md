@@ -45,15 +45,15 @@ In VS Code: **Terminal → Run Task → ReadNest: run ALL tests + PDF report**. 
 
 1. Go to https://www.mongodb.com/cloud/atlas/register and sign up.
 2. **Create a cluster → M0 (Free)**. Provider **AWS**, region **Mumbai (ap-south-1)**. Name: `readnest`.
-3. **Database Access → Add New Database User**: user `readnest-app`, click **Autogenerate Secure Password**,
+3. **Database Access → Add New Database User**: choose a username, click **Autogenerate Secure Password**,
    copy the password somewhere safe. Role: **Read and write to any database**.
 4. **Network Access → Add IP Address → Allow access from anywhere** (`0.0.0.0/0`).
    (Render's servers do not have one fixed address on the small plan. The long random password protects the database.)
-5. **Database → Connect → Drivers**. Copy the connection string. It looks like
-   `mongodb+srv://readnest-app:<password>@readnest.ab12cd.mongodb.net/?retryWrites=true&w=majority&appName=readnest`
-6. Put your password in place of `<password>`, and add the database name **`readnest`** after `.net/`:
-   `mongodb+srv://readnest-app:YOURPASSWORD@readnest.ab12cd.mongodb.net/readnest?retryWrites=true&w=majority&appName=readnest`
-   This full line is your **MONGODB_URI**.
+5. **Database → Connect → Drivers**. Copy the connection string Atlas gives you. It contains your username,
+   password and cluster address, so treat the whole line as a secret. Atlas includes the driver options you need.
+6. Add the database name **`readnest`** to that connection string, then set it as **MONGODB_URI** in your
+   deployment platform's secret store (on Render, the service's Environment tab). Do not put it in git, in a
+   tracked `.env` file, or in chat and logs. For local runs, export it in the terminal before starting the backend.
 
 > The free M0 cluster has no automatic backups. When you have real students, move to a paid Atlas tier
 > with backups, or export regularly (Atlas → Collections → Export).
