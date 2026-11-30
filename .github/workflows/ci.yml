@@ -70,9 +70,9 @@ jobs:
       - name: Start MinIO (S3) and make the test bucket
         run: |
           docker run -d --name minio -p 9000:9000 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
-            minio/minio:RELEASE.2024-10-13T13-34-11Z server /data
+            cgr.dev/chainguard/minio@sha256:fdbc0d5b977a24ad86a8525f49c6bec64fe869742f92b9009957e67f80729ae4 server /data
           for i in $(seq 1 30); do curl -sf http://localhost:9000/minio/health/ready && break; sleep 2; done
-          docker run --rm --network host --entrypoint /bin/sh minio/mc:RELEASE.2024-10-08T09-37-26Z -c \
+          docker run --rm --network host --entrypoint /bin/sh cgr.dev/chainguard/minio-client@sha256:ba4ced4e2873521c4207479389dedd4bb853bb8045eee79f053a1aeb477a796b -c \
             "mc alias set local http://localhost:9000 minioadmin minioadmin && mc mb --ignore-existing local/readnest-test"
       # "none" = exclude no tag, so the tests tagged "cloud" run too
       - run: mvn -B -ntp test -Dsurefire.excludedGroups=none

@@ -54,9 +54,14 @@ See **[DEPLOY.md](DEPLOY.md)**: Render (backend + the three apps) and MongoDB At
 one server, SQLite on a disk). Also what changes on a real server (`APP_ENV=prod`: no demo accounts, first admin from
 `ADMIN_EMAIL`/`ADMIN_PASSWORD`, secret admin invite code, KYC encryption key).
 
-**New here? Read `docs/ReadNest-Project-Handbook.pdf` first** (architecture, ER diagrams, how to install and run, test results, cloud and phone-app plans).
+### Documentation
 
-Handing the project to a cloud engineer: **[HANDOFF.md](HANDOFF.md)** (architecture, every setting, probes, CI).
+- Start with the [Project Handbook](docs/ReadNest-Project-Handbook.pdf): architecture, ER diagrams, install and run, test results, cloud and phone-app plans.
+- [ReadNest Guide](docs/ReadNest-Guide.pdf) — using the student, owner and admin apps.
+- [Architecture and Deployment](docs/ReadNest-Architecture-and-Deployment.pdf) — diagrams and deployment notes.
+- [Testing](docs/testing/TESTING.md): [test map](docs/testing/TEST-MAP.csv), [test cases](docs/testing/ReadNest-Test-Cases.xlsx), [test report](docs/testing/ReadNest-Test-Report.pdf).
+- [HANDOFF.md](HANDOFF.md) — architecture, every setting, probes and CI for a cloud engineer.
+
 Everything "like production" on one computer: `docker compose up --build` (see `docker-compose.yml`).
 Clean zip for the hand-off: `.\make-handoff-zip.ps1`.
 
