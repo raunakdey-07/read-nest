@@ -1,0 +1,142 @@
+### ReadNest API tests - open this file in VS Code with the "REST Client" extension
+### and click "Send Request" above each block. Start the backend first.
+
+@base = http://localhost:8080/api
+
+### 1. Health - both databases should say UP
+GET {{base}}/health
+
+### 2. Log in as the seeded CONSUMER (MongoDB)
+# @name consumerLogin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "CONSUMER", "email": "student@readnest.local", "password": "Student@123" }
+
+### 3. Log in as the seeded LIBRARIAN (SQLite)
+# @name ownerLogin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "LIBRARIAN", "email": "owner@readnest.local", "password": "Owner@123" }
+
+### 4. Log in as the seeded ADMIN (SQLite)
+# @name adminLogin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "ADMIN", "email": "admin@readnest.local", "password": "Admin@123" }
+
+### 5. Who am I? (uses the consumer token from request 2)
+GET {{base}}/me
+Authorization: Bearer {{consumerLogin.response.body.token}}
+
+### 6. Register a brand-new consumer (goes into MongoDB)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "role": "CONSUMER", "name": "Riya Sen", "email": "riya@example.com", "password": "secret123",
+  "city": "Kolkata", "lat": 22.57, "lng": 88.36 }
+
+### 7. Wrong password -> 401 with a JSON message
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "role": "CONSUMER", "email": "student@readnest.local", "password": "nope" }
+
+### 8. A consumer trying an admin URL -> 403
+GET {{base}}/admin/stats
+Authorization: Bearer {{consumerLogin.response.body.token}}
+
+### ---------- Day 5: libraries ----------
+
+### 9. Libraries near a point (public)
+GET {{base}}/libraries/nearby?lat=22.5726&lng=88.3639&radiusKm=10
+
+### 10. Owner: my libraries
+GET {{base}}/owner/libraries
+Authorization: Bearer {{ownerLogin.response.body.token}}
+
+### ---------- Day 6: bookings ----------
+
+### 11. Seat availability for library 1 today (change the date)
+GET {{base}}/libraries/1/availability?date=2026-11-10&slot=EVENING
+
+### 12. Book seat 3 in library 1 as the consumer
+POST {{base}}/bookings
+Authorization: Bearer {{consumerLogin.response.body.token}}
+Content-Type: application/json
+
+{ "libraryId": 1, "seatId": 3, "date": "2026-11-10", "slot": "EVENING", "paymentMode": "PAY_AT_LIBRARY" }
+
+### 13. My bookings
+GET {{base}}/bookings/mine
+Authorization: Bearer {{consumerLogin.response.body.token}}
+
+### ---------- Day 7: admin ----------
+
+### 14. Admin stats (counts from BOTH databases)
+GET {{base}}/admin/stats
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### 15. Pending libraries
+GET {{base}}/admin/libraries?status=PENDING
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### ---------- Day 9: passes, coupons, reviews, notifications, help ----------
+
+### 16. Price for a 7-day pass with a coupon (nothing is saved)
+POST {{base}}/bookings/quote
+Authorization: Bearer {{consumerLogin.response.body.token}}
+Content-Type: application/json
+
+{ "libraryId": 1, "seatId": 3, "date": "2026-11-10", "slot": "EVENING", "days": 7, "couponCode": "EXAM20" }
+
+### 17. Public offers and reviews of a library
+GET {{base}}/libraries/1/offers
+
+###
+GET {{base}}/libraries/1/reviews
+
+### 18. My notifications (works for every role)
+GET {{base}}/notifications
+Authorization: Bearer {{consumerLogin.response.body.token}}
+
+### 19. Raise a support ticket
+POST {{base}}/consumer/tickets
+Authorization: Bearer {{consumerLogin.response.body.token}}
+Content-Type: application/json
+
+{ "category": "APP", "subject": "Test ticket", "text": "Just checking the help centre works" }
+
+### 20. Admin: open tickets
+GET {{base}}/admin/tickets?status=OPEN
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### ---------- Day 10: wallet, study, owner money, admin ----------
+
+### 21. Wallet: add ₹500 (test mode)
+POST {{base}}/consumer/wallet/topup
+Authorization: Bearer {{consumerLogin.response.body.token}}
+Content-Type: application/json
+
+{ "amount": 500 }
+
+### 22. Study summary
+GET {{base}}/consumer/study
+Authorization: Bearer {{consumerLogin.response.body.token}}
+
+### 23. Live seats per zone (public)
+GET {{base}}/libraries/1/live?date=2026-11-10&slot=EVENING
+
+### 24. Admin analytics / risk alerts / CSV
+GET {{base}}/admin/analytics
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+###
+GET {{base}}/admin/alerts
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+###
+GET {{base}}/admin/reports/bookings
+Authorization: Bearer {{adminLogin.response.body.token}}

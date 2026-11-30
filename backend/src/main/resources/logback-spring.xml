@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logs:
+    LOG_FORMAT unset / text  -> normal readable lines (laptop)
+    LOG_FORMAT=json          -> one JSON object per line, with requestId (servers: CloudWatch, Datadog, Grafana Loki ...)
+  Every request gets a requestId (X-Request-Id header, see RequestIdFilter) that appears in all its log lines.
+-->
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <springProperty scope="context" name="appName" source="spring.application.name" defaultValue="readnest-backend"/>
+    <springProperty scope="context" name="logFormat" source="app.log-format" defaultValue="text"/>
+
+    <appender name="text" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %5p [%X{requestId:-}] %-40.40logger{39} : %m%n%wEx</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="json" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <customFields>{"app":"${appName}"}</customFields>
+            <includeMdcKeyName>requestId</includeMdcKeyName>
+            <includeMdcKeyName>userId</includeMdcKeyName>
+        </encoder>
+    </appender>
+
+    <!-- LOG_FORMAT picks the appender above by its name: "text" or "json" -->
+    <root level="INFO">
+        <appender-ref ref="${logFormat}"/>
+    </root>
+</configuration>

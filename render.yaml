@@ -1,0 +1,202 @@
+# ReadNest on Render (https://render.com) - SCALE version: several backend servers. See HANDOFF.md / DEPLOY.md.
+#
+#   readnest-api      Spring Boot backend in Docker, 2 servers behind Render's load balancer (no disk: stateless)
+#   readnest-db       PostgreSQL (owners, libraries, seats, bookings, payments) - tables made by Flyway
+#   readnest-kv       Key Value (Redis): login / OTP rate limits shared by all servers
+#   readnest-student  student app        (static site)
+#   readnest-owner    library-owner app  (static site)
+#   readnest-admin    admin app          (static site)
+#
+# Outside Render: MongoDB Atlas (students) and an S3-compatible bucket for uploads
+# (Cloudflare R2 or AWS S3; the bucket stays PRIVATE, the backend serves the files).
+# One server with SQLite on a disk instead: deploy/render-pilot.yaml.
+#
+# Each app forwards /api/* to the backend ("rewrite"), so the browser talks to one address and
+# photos, QR codes, logins and the refresh cookie work without CORS.
+# If Render gives a service a different address (for example readnest-api-x1y2.onrender.com because
+# the name was taken), update the addresses marked  <-- ADDRESS  below and in CORS_ORIGINS, then sync again.
+
+databases:
+  - name: readnest-db
+    databaseName: readnest
+    user: readnest
+    region: singapore            # same region as readnest-api; cannot be changed later
+    plan: 0.5c-1g                # paid plan: daily backups + point-in-time recovery
+    postgresMajorVersion: "16"   # the migrations are tested on PostgreSQL 16
+    ipAllowList: []              # reachable only from your Render services
+
+services:
+  - type: keyvalue
+    name: readnest-kv
+    region: singapore
+    plan: 256mb
+    maxmemoryPolicy: noeviction  # rate-limit counters expire by themselves; never drop them early
+    ipAllowList: []              # reachable only from your Render services
+
+  - type: web
+    name: readnest-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    region: singapore            # closest Render region to India
+    plan: 1c-2g
+    numInstances: 2              # stateless: add more any time (no disk is attached)
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL        # postgresql://... - the backend switches to PostgreSQL + Flyway by itself
+        fromDatabase:
+          name: readnest-db
+          property: connectionString
+      - key: DB_POOL_SIZE        # connections per server; servers x pool must stay under the plan's limit
+        value: "10"
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: readnest-kv
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true      # a random secret, made once by Render, shared by all servers
+      - key: JWT_EXPIRY_MINUTES  # short login token; the app renews it with the refresh cookie (30 days)
+        value: "15"
+      - key: KYC_ENCRYPTION_KEY  # encrypts PAN numbers: openssl rand -base64 32. NEVER change it once data exists
+        sync: false
+      - key: ADMIN_INVITE_CODE
+        generateValue: true      # admin sign-up needs this secret code (find it in the Render dashboard)
+      - key: ADMIN_PORT
+        value: "0"               # Render gives one port; the admin API is protected by admin login
+      - key: LOG_FORMAT
+        value: json              # one JSON line per log entry, with requestId
+      - key: STORAGE_TYPE
+        value: s3
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION           # AWS: e.g. ap-south-1.  Cloudflare R2: auto
+        sync: false
+      - key: S3_ENDPOINT         # empty for AWS.  R2: https://<account-id>.r2.cloudflarestorage.com
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: CORS_ORIGINS        # <-- ADDRESS
+        value: https://readnest-student.onrender.com,https://readnest-owner.onrender.com,https://readnest-admin.onrender.com
+      - key: MONGODB_URI         # MongoDB Atlas connection string, ending in /readnest
+        sync: false
+      - key: ADMIN_EMAIL         # the first admin account, created on the first start
+        sync: false
+      - key: ADMIN_PASSWORD      # 12+ characters, letters and numbers; remove after the first start
+        sync: false
+      - key: SMTP_HOST           # e.g. smtp-relay.brevo.com or smtp.gmail.com
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM           # e.g. ReadNest <no-reply@yourdomain.in>
+        sync: false
+      - key: RAZORPAY_KEY_ID     # leave empty to keep online payment off
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+  - type: web
+    name: readnest-student
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:student
+    staticPublishPath: ./frontend/dist/student
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: readnest-owner
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:owner
+    staticPublishPath: ./frontend/dist/owner
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: readnest-admin
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:admin
+    staticPublishPath: ./frontend/dist/admin
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

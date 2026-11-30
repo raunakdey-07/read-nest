@@ -1,0 +1,157 @@
+# PILOT version (one server, SQLite on a disk). The main render.yaml is the scale version - see HANDOFF.md.
+# To use this one: Render -> New Blueprint -> "Blueprint path" = deploy/render-pilot.yaml
+#
+#
+#   readnest-api      Spring Boot backend in Docker, with a 1 GB disk for SQLite, backups and uploads
+#   readnest-student  student app        (static site)
+#   readnest-owner    library-owner app  (static site)
+#   readnest-admin    admin app          (static site)
+#
+# Each app forwards /api/* to the backend ("rewrite"), so the browser talks to one address and
+# photos, QR codes and logins work without CORS. MongoDB runs on MongoDB Atlas (free), not on Render.
+#
+# If Render gives a service a different address (for example readnest-api-x1y2.onrender.com because
+# the name was taken), update the addresses marked  <-- ADDRESS  below and in CORS_ORIGINS, then sync again.
+
+services:
+  - type: web
+    name: readnest-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    region: singapore            # closest Render region to India
+    plan: 0.5c-512mb             # a disk needs a paid plan; free services cannot keep files
+    healthCheckPath: /api/health
+    disk:
+      name: readnest-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: JWT_SECRET
+        generateValue: true      # a random secret, made once by Render
+      - key: ADMIN_INVITE_CODE
+        generateValue: true      # admin sign-up needs this secret code (find it in the Render dashboard)
+      - key: ADMIN_PORT
+        value: "0"               # Render gives one port; the admin API is protected by admin login
+      - key: CORS_ORIGINS        # <-- ADDRESS
+        value: https://readnest-student.onrender.com,https://readnest-owner.onrender.com,https://readnest-admin.onrender.com
+      - key: MONGODB_URI         # MongoDB Atlas connection string, ending in /readnest
+        sync: false
+      - key: ADMIN_EMAIL         # the first admin account, created on the first start
+        sync: false
+      - key: ADMIN_PASSWORD      # 12+ characters, letters and numbers; remove after the first start
+        sync: false
+      - key: SMTP_HOST           # e.g. smtp-relay.brevo.com or smtp.gmail.com
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM           # e.g. ReadNest <no-reply@yourdomain.in>
+        sync: false
+      - key: RAZORPAY_KEY_ID     # leave empty to keep online payment off
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+
+  - type: web
+    name: readnest-student
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:student
+    staticPublishPath: ./frontend/dist/student
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: readnest-owner
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:owner
+    staticPublishPath: ./frontend/dist/owner
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: readnest-admin
+    runtime: static
+    buildCommand: cd frontend && npm install --no-audit --no-fund && npm run build:admin
+    staticPublishPath: ./frontend/dist/admin
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_STUDENT_URL    # <-- ADDRESS
+        value: https://readnest-student.onrender.com
+      - key: VITE_OWNER_URL      # <-- ADDRESS
+        value: https://readnest-owner.onrender.com
+      - key: VITE_ADMIN_URL      # <-- ADDRESS
+        value: https://readnest-admin.onrender.com
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://readnest-api.onrender.com/api/*   # <-- ADDRESS of readnest-api
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

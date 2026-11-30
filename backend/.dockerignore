@@ -1,0 +1,7 @@
+target/
+data/
+uploads/
+bin/
+.idea/
+.vscode/
+*.db

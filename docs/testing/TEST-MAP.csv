@@ -1,0 +1,593 @@
+﻿TC ID,Module,Test scenario,Priority,How to test,Automated test(s)
+TC-INT-001,Intro tour & welcome screen,Intro shows automatically on first visit,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-002,Intro tour & welcome screen,Loader can be skipped with a tap,Low,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-003,Intro tour & welcome screen,Next moves through all 7 slides,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-004,Intro tour & welcome screen,Back button works and is disabled on slide 1,Medium,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-005,Intro tour & welcome screen,Progress dots follow the slide and can be clicked,Low,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-006,Intro tour & welcome screen,Skip closes the intro,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-007,Intro tour & welcome screen,Let's begin finishes the intro,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-008,Intro tour & welcome screen,Keyboard control of the tour,Low,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-009,Intro tour & welcome screen,Swipe between slides on a phone,Medium,Automated,Browser: 06-more.spec.ts
+TC-INT-010,Intro tour & welcome screen,Watch the intro again from the welcome screen,Medium,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-011,Intro tour & welcome screen,Watch the intro again from the student Me page,Medium,Automated,Browser: 06-more.spec.ts
+TC-INT-012,Intro tour & welcome screen,Intro in dark mode,Low,Automated,Browser: 06-more.spec.ts
+TC-INT-013,Intro tour & welcome screen,Reduced-motion setting,Low,Automated,Browser: 06-more.spec.ts
+TC-INT-014,Intro tour & welcome screen,Welcome screen layout,Medium,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-015,Intro tour & welcome screen,Role tabs change the login buttons,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-016,Intro tour & welcome screen,Log in button opens the right login page,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-017,Intro tour & welcome screen,Create account opens the right register page,High,Automated,Browser: 01-welcome-intro.spec.ts
+TC-INT-018,Intro tour & welcome screen,Logged-in user skips the welcome screen,Medium,Automated,Browser: 06-more.spec.ts
+TC-INT-019,Intro tour & welcome screen,Welcome screen on desktop,Low,Automated,Browser: 06-more.spec.ts
+TC-REG-001,Registration,Student registers with valid details,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-002,Registration,Owner registers with valid details,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-003,Registration,Admin registers with the correct invite code,High,Automated,Backend API: A1_RegistrationTest; Browser: 02-auth-ui.spec.ts
+TC-REG-004,Registration,Admin register with wrong invite code,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-005,Registration,Duplicate email is refused,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-006,Registration,Same email can be used in a different role,Medium,Automated,Backend API: A1_RegistrationTest
+TC-REG-007,Registration,Password shorter than 6 characters,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-008,Registration,Password exactly 6 characters,Medium,Automated,Backend API: A1_RegistrationTest
+TC-REG-009,Registration,Password longer than 72 characters,Low,Automated,Backend API: A1_RegistrationTest
+TC-REG-010,Registration,Name with 1 character,Medium,Automated,Backend API: A1_RegistrationTest
+TC-REG-011,Registration,Name with 61 characters,Low,Automated,Backend API: A1_RegistrationTest
+TC-REG-012,Registration,Invalid email format,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-013,Registration,Required fields empty,High,Automated,Backend API: A1_RegistrationTest; Browser: 02-auth-ui.spec.ts
+TC-REG-014,Registration,Phone is optional,Low,Automated,Backend API: A1_RegistrationTest
+TC-REG-015,Registration,City filled from location,Low,Automated,Browser: 06-more.spec.ts
+TC-REG-016,Registration,Location access denied,Low,Automated,Browser: 06-more.spec.ts
+TC-REG-017,Registration,Email is saved in lower case,Medium,Automated,Backend API: A1_RegistrationTest
+TC-REG-018,Registration,Leading/trailing spaces in email,Low,Automated,Backend API: A1_RegistrationTest
+TC-REG-019,Registration,Password is stored hashed,High,Automated,Backend API: A1_RegistrationTest
+TC-REG-020,Registration,Register button disabled while sending,Medium,Automated,Backend API: A1_RegistrationTest
+TC-LOG-001,Login with password,Student login with correct details,High,Automated,Backend API: A2_LoginTest
+TC-LOG-002,Login with password,Owner login with correct details,High,Automated,Backend API: A2_LoginTest
+TC-LOG-003,Login with password,Admin login with correct details,High,Automated,Backend API: A2_LoginTest
+TC-LOG-004,Login with password,Wrong password,High,Automated,Backend API: A2_LoginTest; Browser: 02-auth-ui.spec.ts
+TC-LOG-005,Login with password,Unknown email,High,Automated,Backend API: A2_LoginTest
+TC-LOG-006,Login with password,Student account on the owner login page,High,Automated,Backend API: A2_LoginTest
+TC-LOG-007,Login with password,Owner account on the admin login page,High,Automated,Backend API: A2_LoginTest
+TC-LOG-008,Login with password,Blocked account cannot log in,High,Automated,Backend API: A2_LoginTest
+TC-LOG-009,Login with password,Too many wrong passwords,High,Automated,Backend API: A2_LoginTest; Backend unit: RateLimiterTest
+TC-LOG-010,Login with password,Login lock clears after 15 minutes,Low,Automated,Backend unit: RateLimiterTest
+TC-LOG-011,Login with password,Password field is masked,Medium,Automated,Browser: 02-auth-ui.spec.ts
+TC-LOG-012,Login with password,Enter key submits the form,Low,Automated,Browser: 06-more.spec.ts
+TC-LOG-013,Login with password,Empty fields,Medium,Automated,Backend API: A2_LoginTest; Browser: 02-auth-ui.spec.ts
+TC-LOG-014,Login with password,Token saved after login,Medium,Automated,Backend API: A2_LoginTest
+TC-LOG-015,Login with password,Session survives a page reload,High,Automated,Backend API: F1_MoreCoverageTest; Browser: 06-more.spec.ts
+TC-LOG-016,Login with password,Session survives closing and reopening the browser,Medium,Automated,Backend API: F1_MoreCoverageTest; Browser: 06-more.spec.ts
+TC-LOG-017,Login with password,Expired token,High,Automated,Backend API: A2_LoginTest
+TC-LOG-018,Login with password,Link from login to register,Low,Automated,Browser: 02-auth-ui.spec.ts
+TC-OTP-001,Login with email code,Request a login code,High,Automated,Backend unit: OtpCodesTest; Backend API: A3_EmailCodeTest
+TC-OTP-002,Login with email code,Log in with the correct code,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-003,Login with email code,Code boxes move focus automatically,Medium,Automated,Browser: 02-auth-ui.spec.ts
+TC-OTP-004,Login with email code,Paste the code,Medium,Automated,Browser: 02-auth-ui.spec.ts
+TC-OTP-005,Login with email code,Wrong code,High,Automated,Backend unit: OtpCodesTest; Backend API: A3_EmailCodeTest
+TC-OTP-006,Login with email code,Five wrong codes,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-007,Login with email code,Expired code,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-008,Login with email code,Resend before 60 seconds,Medium,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-009,Login with email code,Resend after 60 seconds,Medium,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-010,Login with email code,More than 5 codes in an hour,Medium,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-011,Login with email code,Code for an email with no account,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-012,Login with email code,Code must be 6 digits,Low,Automated,Backend unit: OtpCodesTest; Backend API: A3_EmailCodeTest
+TC-OTP-013,Login with email code,Code for one role cannot log into another,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-014,Login with email code,Code is single-use,High,Automated,Backend API: A3_EmailCodeTest
+TC-OTP-015,Login with email code,Codes are removed from MongoDB after expiry,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-OTP-016,Login with email code,Real email sent when SMTP is set,Medium,Manual,
+TC-VER-001,Email verification,Unverified user sees the verify banner,Medium,Automated,Browser: 06-more.spec.ts
+TC-VER-002,Email verification,Verify email with a code,High,Automated,Backend API: A3_EmailCodeTest
+TC-VER-003,Email verification,Verify with wrong code,Medium,Automated,Backend API: A3_EmailCodeTest
+TC-VER-004,Email verification,Logging in with an email code also verifies the email,Low,Automated,Backend API: A3_EmailCodeTest
+TC-SES-001,"Session, logout & page access",Logout,High,Automated,Browser: 06-more.spec.ts
+TC-SES-002,"Session, logout & page access",Open a student page without logging in,High,Automated,Backend API: A2_LoginTest; Browser: 02-auth-ui.spec.ts
+TC-SES-003,"Session, logout & page access",Student opens an owner page,High,Automated,Backend API: A2_LoginTest
+TC-SES-004,"Session, logout & page access",Owner opens an admin page,High,Automated,Backend API: A2_LoginTest
+TC-SES-005,"Session, logout & page access",Unknown URL,Low,Automated,Browser: 06-more.spec.ts
+TC-SES-006,"Session, logout & page access","Two tabs, log out in one",Medium,Automated,Browser: 06-more.spec.ts
+TC-PRO-001,Profile,View profile,Medium,Automated,Backend API: A4_ProfileTest
+TC-PRO-002,Profile,"Update name, phone, city",High,Automated,Backend API: A4_ProfileTest
+TC-PRO-003,Profile,Profile name too short,Low,Automated,Backend API: A4_ProfileTest
+TC-PRO-004,Profile,Dark mode toggle,Medium,Automated,Browser: 06-more.spec.ts
+TC-PRO-005,Profile,Theme toggle in the top bar,Low,Automated,Browser: 03-student.spec.ts
+TC-EXP-001,Explore & search libraries,Explore page loads with location,High,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-EXP-002,Explore & search libraries,Location denied,High,Automated,Backend API: B1_ExploreTest
+TC-EXP-003,Explore & search libraries,Choose a city,High,Automated,Unit: more.test.ts
+TC-EXP-004,Explore & search libraries,Switch back to current location,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-005,Explore & search libraries,Search by library name,High,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-EXP-006,Explore & search libraries,Search by area or city,Medium,Automated,Backend API: B1_ExploreTest
+TC-EXP-007,Explore & search libraries,Search with no results,Medium,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-EXP-008,Explore & search libraries,"Search ignores pending, rejected and suspended libraries",High,Automated,Backend API: B1_ExploreTest
+TC-EXP-009,Explore & search libraries,Search with special characters,High,Automated,Backend API: B1_ExploreTest
+TC-EXP-010,Explore & search libraries,Radius chips,Medium,Automated,Backend API: B1_ExploreTest
+TC-EXP-011,Explore & search libraries,Category chips,Medium,Automated,Browser: 03-student.spec.ts
+TC-EXP-012,Explore & search libraries,Filters sheet: max price,Medium,Automated,Browser: 03-student.spec.ts
+TC-EXP-013,Explore & search libraries,Filters sheet: minimum rating,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-014,Explore & search libraries,Filters sheet: amenities,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-015,Explore & search libraries,Clear all filters,Low,Automated,Browser: 06-more.spec.ts
+TC-EXP-016,Explore & search libraries,Sort options,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-017,Explore & search libraries,Choose date and slot,High,Automated,Unit: more.test.ts
+TC-EXP-018,Explore & search libraries,Slot that has ended today,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-019,Explore & search libraries,Library card content,Medium,Automated,Browser: 03-student.spec.ts
+TC-EXP-020,Explore & search libraries,Swipe photos on a card,Low,Automated,Browser: 06-more.spec.ts
+TC-EXP-021,Explore & search libraries,Open a library from the card,High,Automated,Browser: 03-student.spec.ts
+TC-EXP-022,Explore & search libraries,Picked for you row,Low,Automated,Browser: 06-more.spec.ts
+TC-EXP-023,Explore & search libraries,Recently viewed row,Low,Automated,Browser: 06-more.spec.ts
+TC-EXP-024,Explore & search libraries,Other libraries around you (OpenStreetMap),Low,Automated,Browser: 06-more.spec.ts
+TC-EXP-025,Explore & search libraries,Map view,Medium,Automated,Browser: 06-more.spec.ts
+TC-EXP-026,Explore & search libraries,Explore header in dark mode,Low,Automated,Browser: 06-more.spec.ts
+TC-LIB-001,Library detail page,Detail page content,High,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts; Unit: more.test.ts
+TC-LIB-002,Library detail page,Photo gallery,Medium,Automated,Browser: 06-more.spec.ts
+TC-LIB-003,Library detail page,360 degree tour,Medium,Manual,
+TC-LIB-004,Library detail page,Live seats by zone,Medium,Automated,Backend API: B1_ExploreTest
+TC-LIB-005,Library detail page,Plans and prices,High,Automated,Backend API: B1_ExploreTest
+TC-LIB-006,Library detail page,Offers shown,Medium,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-LIB-007,Library detail page,Copy a coupon code,Low,Automated,Browser: 06-more.spec.ts
+TC-LIB-008,Library detail page,Closed dates shown,Medium,Automated,Backend API: B1_ExploreTest
+TC-LIB-009,Library detail page,Directions,Medium,Automated,Browser: 06-more.spec.ts
+TC-LIB-010,Library detail page,Share library,Low,Automated,Browser: 06-more.spec.ts
+TC-LIB-011,Library detail page,Save from detail page,Medium,Automated,Browser: 06-more.spec.ts
+TC-LIB-012,Library detail page,Reviews list,Medium,Automated,Backend API: B1_ExploreTest
+TC-LIB-013,Library detail page,Pending or suspended library by direct link,High,Automated,Backend API: B1_ExploreTest
+TC-LIB-014,Library detail page,Library id that does not exist,Medium,Automated,Backend API: B1_ExploreTest
+TC-SAV-001,Saved libraries,Save a library,Medium,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-SAV-002,Saved libraries,Unsave a library,Medium,Automated,Backend API: B1_ExploreTest; Browser: 03-student.spec.ts
+TC-SAV-003,Saved libraries,Saved list after logout and login,Medium,Automated,Backend API: B1_ExploreTest
+TC-SAV-004,Saved libraries,Empty saved list,Low,Automated,Backend API: B1_ExploreTest
+TC-BKG-001,Seat booking,Open the booking page,High,Automated,Browser: 03-student.spec.ts
+TC-BKG-002,Seat booking,Seat map colours,Medium,Automated,Browser: 06-more.spec.ts
+TC-BKG-003,Seat booking,Select a free seat,High,Automated,Backend API: B2_BookingTest
+TC-BKG-004,Seat booking,Taken seat cannot be selected,High,Automated,Backend API: B2_BookingTest
+TC-BKG-005,Seat booking,"Book 1 day, pay at library",High,Automated,Backend API: B2_BookingTest; Browser: 03-student.spec.ts
+TC-BKG-006,Seat booking,Book a 7-day pass,High,Automated,Backend API: B2_BookingTest; Browser: 03-student.spec.ts
+TC-BKG-007,Seat booking,Book a 30-day pass,High,Automated,Backend API: B2_BookingTest
+TC-BKG-008,Seat booking,Invalid plan length via API,Medium,Automated,Backend API: B2_BookingTest; Unit: more.test.ts
+TC-BKG-009,Seat booking,Full day slot price,High,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest; Unit: more.test.ts
+TC-BKG-010,Seat booking,Seat-type multiplier in price,Medium,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest; Unit: more.test.ts
+TC-BKG-011,Seat booking,Peak slot surcharge,Medium,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest
+TC-BKG-012,Seat booking,Weekend surcharge,Medium,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest
+TC-BKG-013,Seat booking,Booking a past date,High,Automated,Backend API: B2_BookingTest
+TC-BKG-014,Seat booking,Booking more than 30 days ahead,Medium,Automated,Backend API: B2_BookingTest
+TC-BKG-015,Seat booking,Booking exactly 30 days ahead,Low,Automated,Backend API: B2_BookingTest
+TC-BKG-016,Seat booking,Slot already over today,High,Automated,Backend API: B2_BookingTest
+TC-BKG-017,Seat booking,Booking on a closed date,High,Automated,Backend API: B2_BookingTest
+TC-BKG-018,Seat booking,Library with no seats,Medium,Automated,Backend API: B2_BookingTest
+TC-BKG-019,Seat booking,Library suspended while booking,Medium,Automated,Backend API: B2_BookingTest
+TC-BKG-020,Seat booking,Inactive seat,Medium,Automated,Backend API: B2_BookingTest
+TC-BKG-021,Seat booking,Seat from another library,High,Automated,Backend API: B2_BookingTest
+TC-BKG-022,Seat booking,Morning and Evening on the same seat,High,Automated,Backend API: B2_BookingTest
+TC-BKG-023,Seat booking,Full day clashes with every slot,High,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest
+TC-BKG-024,Seat booking,7-day pass clashes with a single day inside it,High,Automated,Backend API: B2_BookingTest
+TC-BKG-025,Seat booking,Price summary matches the server,High,Automated,Backend unit: BookingRulesTest; Backend API: B2_BookingTest
+TC-BKG-026,Seat booking,Confirm button disabled until a seat is picked,Low,Automated,Browser: 03-student.spec.ts
+TC-BKG-027,Seat booking,Double click on Confirm,High,Automated,Backend API: B2_BookingTest
+TC-CPN-001,Coupons while booking,Apply a valid coupon,High,Automated,Backend API: B3_CouponTest
+TC-CPN-002,Coupons while booking,Coupon in lower case,Low,Automated,Backend API: B3_CouponTest
+TC-CPN-003,Coupons while booking,Wrong coupon code,High,Automated,Backend API: B3_CouponTest; Browser: 03-student.spec.ts
+TC-CPN-004,Coupons while booking,Coupon from another library,Medium,Automated,Backend API: B3_CouponTest
+TC-CPN-005,Coupons while booking,Expired coupon,High,Automated,Backend API: B3_CouponTest
+TC-CPN-006,Coupons while booking,Inactive coupon,Medium,Automated,Backend API: B3_CouponTest
+TC-CPN-007,Coupons while booking,Below minimum amount,Medium,Automated,Backend API: B3_CouponTest
+TC-CPN-008,Coupons while booking,Max discount cap,Medium,Automated,Backend API: B3_CouponTest
+TC-CPN-009,Coupons while booking,Coupon use count goes up,Low,Automated,Backend API: B3_CouponTest
+TC-CPN-010,Coupons while booking,Remove an applied coupon,Low,Automated,Backend API: B3_CouponTest
+TC-PAY-001,Payment options,Pay at the library,High,Automated,Backend API: B4_PaymentTest
+TC-PAY-002,Payment options,Pay by library UPI QR,High,Automated,Backend API: B4_PaymentTest
+TC-PAY-003,Payment options,UPI QR when the library has none,Medium,Automated,Backend API: B4_PaymentTest
+TC-PAY-004,Payment options,Pay from wallet,High,Automated,Backend API: B4_PaymentTest
+TC-PAY-005,Payment options,Wallet balance too low,High,Automated,Backend API: B4_PaymentTest
+TC-PAY-006,Payment options,Wallet cashback,Medium,Automated,Backend API: B4_PaymentTest
+TC-PAY-007,Payment options,Pay online option hidden without Razorpay keys,Medium,Automated,Backend API: B4_PaymentTest
+TC-PAY-008,Payment options,Unknown payment mode,Low,Automated,Backend API: B4_PaymentTest
+TC-RZP-001,Online payment (Razorpay),Pay online with test card,High,Manual,
+TC-RZP-002,Online payment (Razorpay),Pay online with test UPI success,High,Manual,
+TC-RZP-003,Online payment (Razorpay),Payment fails,High,Manual,
+TC-RZP-004,Online payment (Razorpay),Close checkout without paying,High,Automated,Browser: 03-student.spec.ts
+TC-RZP-005,Online payment (Razorpay),Pay later from the ticket,High,Manual,
+TC-RZP-006,Online payment (Razorpay),Unpaid online booking expires after 20 minutes,High,Automated,Backend API: F1_MoreCoverageTest
+TC-RZP-007,Online payment (Razorpay),Signature check,High,Automated,Backend API: B4_PaymentTest; Backend unit: RazorpaySignatureTest; Backend unit: PaymentServiceTest
+TC-RZP-008,Online payment (Razorpay),Verify the same payment twice,High,Automated,Backend unit: PaymentServiceTest
+TC-RZP-009,Online payment (Razorpay),Webhook with valid signature,Medium,Automated,Backend API: B4_PaymentTest; Backend unit: RazorpaySignatureTest
+TC-RZP-010,Online payment (Razorpay),Webhook with bad signature,High,Automated,Backend API: B4_PaymentTest; Backend unit: RazorpaySignatureTest
+TC-RZP-011,Online payment (Razorpay),Pay for a cancelled booking,Medium,Automated,Backend API: B4_PaymentTest
+TC-RZP-012,Online payment (Razorpay),Pay for an already paid booking,Medium,Automated,Backend API: B4_PaymentTest
+TC-RZP-013,Online payment (Razorpay),Pay online for a non-online booking,Low,Automated,Backend API: B4_PaymentTest
+TC-RZP-014,Online payment (Razorpay),Razorpay unreachable,Medium,Manual,
+TC-RZP-015,Online payment (Razorpay),Payment of another student's booking,High,Automated,Backend API: B4_PaymentTest; Backend unit: PaymentServiceTest
+TC-WAL-001,Wallet,Wallet page,Medium,Automated,Backend API: B5_WalletCancelTest; Browser: 03-student.spec.ts
+TC-WAL-002,Wallet,Top up without Razorpay,High,Automated,Backend API: B5_WalletCancelTest; Backend unit: WalletControllerTest
+TC-WAL-003,Wallet,Top up through Razorpay,High,Manual,
+TC-WAL-004,Wallet,Direct top-up refused when Razorpay is on,High,Automated,Backend unit: WalletControllerTest
+TC-WAL-005,Wallet,Top up below Rs 10,Medium,Automated,Backend API: B5_WalletCancelTest
+TC-WAL-006,Wallet,Top up exactly Rs 10,Low,Automated,Backend API: B5_WalletCancelTest
+TC-WAL-007,Wallet,"Top up exactly Rs 10,000",Low,Automated,Backend API: B5_WalletCancelTest
+TC-WAL-008,Wallet,"Top up above Rs 10,000",Medium,Automated,Backend API: B5_WalletCancelTest
+TC-WAL-009,Wallet,"Wallet limit Rs 50,000",Medium,Automated,Backend API: B5_WalletCancelTest
+TC-WAL-010,Wallet,Negative or text amount,Medium,Automated,Backend API: B5_WalletCancelTest
+TC-TKT-001,My bookings & ticket,My bookings tabs,High,Automated,Backend API: B2_BookingTest; Browser: 03-student.spec.ts
+TC-TKT-002,My bookings & ticket,Empty upcoming,Low,Automated,Backend API: B2_BookingTest
+TC-TKT-003,My bookings & ticket,Open a ticket,High,Automated,Browser: 06-more.spec.ts
+TC-TKT-004,My bookings & ticket,QR contains the booking code,High,Automated,Browser: 06-more.spec.ts
+TC-TKT-005,My bookings & ticket,Share ticket,Low,Automated,Browser: 06-more.spec.ts
+TC-TKT-006,My bookings & ticket,Directions from ticket,Low,Automated,Browser: 06-more.spec.ts
+TC-TKT-007,My bookings & ticket,Print receipt,Low,Automated,Browser: 06-more.spec.ts
+TC-TKT-008,My bookings & ticket,Another student's ticket,High,Automated,Backend API: B2_BookingTest
+TC-TKT-009,My bookings & ticket,Total spent on bookings page,Low,Automated,Browser: 06-more.spec.ts
+TC-CAN-001,Cancel & refunds,Cancel 6+ hours before start,High,Automated,Backend unit: BookingRulesTest; Backend API: B5_WalletCancelTest; Browser: 03-student.spec.ts
+TC-CAN-002,Cancel & refunds,Cancel 2-6 hours before start,High,Automated,Backend unit: BookingRulesTest; Backend API: B5_WalletCancelTest
+TC-CAN-003,Cancel & refunds,Cancel less than 2 hours before start,High,Automated,Backend unit: BookingRulesTest; Backend API: B5_WalletCancelTest
+TC-CAN-004,Cancel & refunds,Refund shown before confirming,Medium,Automated,Browser: 03-student.spec.ts
+TC-CAN-005,Cancel & refunds,Cancel a started 7-day pass,Medium,Automated,Backend unit: BookingRulesTest; Backend API: B5_WalletCancelTest
+TC-CAN-006,Cancel & refunds,Cancel a booking paid at desk (unpaid),Medium,Automated,Backend API: B5_WalletCancelTest
+TC-CAN-007,Cancel & refunds,Online-paid booking cancelled,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-CAN-008,Cancel & refunds,Cancel a checked-in booking,High,Automated,Backend API: B5_WalletCancelTest
+TC-CAN-009,Cancel & refunds,Cancel twice,High,Automated,Backend API: B5_WalletCancelTest
+TC-CAN-010,Cancel & refunds,Cancelled seat becomes free,High,Automated,Backend API: B5_WalletCancelTest
+TC-CHK-001,Self check-in (desk QR + GPS),Check in at the library,High,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-002,Self check-in (desk QR + GPS),Type the desk code instead of scanning,Medium,Automated,Backend unit: CheckinCodesTest; Backend API: B6_CheckInReviewTest
+TC-CHK-003,Self check-in (desk QR + GPS),Too far away,High,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-004,Self check-in (desk QR + GPS),GPS permission denied,Medium,Automated,Browser: 06-more.spec.ts
+TC-CHK-005,Self check-in (desk QR + GPS),Too early,High,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-006,Self check-in (desk QR + GPS),Wrong desk code,High,Automated,Backend unit: CheckinCodesTest; Backend API: B6_CheckInReviewTest
+TC-CHK-007,Self check-in (desk QR + GPS),Five wrong desk codes,High,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-008,Self check-in (desk QR + GPS),Old desk code after rotation,Medium,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-009,Self check-in (desk QR + GPS),Library without a desk code,Low,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-010,Self check-in (desk QR + GPS),Camera scanner,Medium,Manual,
+TC-CHK-011,Self check-in (desk QR + GPS),Browser without QR scanning support,Low,Automated,Browser: 06-more.spec.ts
+TC-CHK-012,Self check-in (desk QR + GPS),Check in a cancelled booking,Medium,Automated,Backend API: B6_CheckInReviewTest
+TC-CHK-013,Self check-in (desk QR + GPS),Fake GPS coordinates via API,High,Automated,Backend unit: CheckinCodesTest; Backend API: B6_CheckInReviewTest
+TC-REV-001,Reviews by students,Review after a visit,High,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-002,Reviews by students,Review before checking in,High,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-003,Reviews by students,Review the same visit twice,Medium,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-004,Reviews by students,Rating out of range,Medium,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-005,Reviews by students,Review text over 1000 characters,Low,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-006,Reviews by students,Review with stars only,Low,Automated,Backend API: B6_CheckInReviewTest
+TC-REV-007,Reviews by students,Script in review text,High,Automated,Backend API: B6_CheckInReviewTest
+TC-STD-001,Study mode,Study page,Medium,Automated,Backend API: B7_StudyNotifySupportTest; Browser: 03-student.spec.ts
+TC-STD-002,Study mode,Run and log a session,High,Automated,Backend API: B7_StudyNotifySupportTest; Browser: 03-student.spec.ts
+TC-STD-003,Study mode,Pause and resume,Medium,Automated,Browser: 06-more.spec.ts
+TC-STD-004,Study mode,Reset timer,Low,Automated,Browser: 06-more.spec.ts
+TC-STD-005,Study mode,Session length limits,Low,Automated,Backend API: B7_StudyNotifySupportTest
+TC-STD-006,Study mode,Set daily goal,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-STD-007,Study mode,Goal limits,Low,Automated,Backend API: B7_StudyNotifySupportTest
+TC-STD-008,Study mode,Streak,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-STD-009,Study mode,Achievements unlock,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-NOT-001,Notifications,Bell shows unread count,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-NOT-002,Notifications,Notification list,Medium,Automated,Backend API: B7_StudyNotifySupportTest; Browser: 03-student.spec.ts
+TC-NOT-003,Notifications,Mark all read,Low,Automated,Backend API: B7_StudyNotifySupportTest
+TC-NOT-004,Notifications,Notifications for each event,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-NOT-005,Notifications,Only your own notifications,High,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-001,Help & support tickets,FAQ,Low,Automated,Browser: 03-student.spec.ts
+TC-HLP-002,Help & support tickets,Raise a ticket,High,Automated,Backend API: B7_StudyNotifySupportTest; Browser: 03-student.spec.ts
+TC-HLP-003,Help & support tickets,Ticket with empty subject,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-004,Help & support tickets,Subject over 120 characters,Low,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-005,Help & support tickets,Wrong booking code on ticket,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-006,Help & support tickets,Reply on a ticket,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-007,Help & support tickets,Empty reply,Low,Automated,Backend API: B7_StudyNotifySupportTest
+TC-HLP-008,Help & support tickets,Admin reply visible to student,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-OHM-001,Owner home,New owner home,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OHM-002,Owner home,Owner home with a library,High,Automated,Browser: 04-owner-admin.spec.ts
+TC-OHM-003,Owner home,Stats are correct,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OHM-004,Owner home,Library status banner,Medium,Automated,Browser: 06-more.spec.ts
+TC-KYC-001,Owner identity check (KYC),Submit KYC,High,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-002,Owner identity check (KYC),Consent not ticked,High,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-003,Owner identity check (KYC),Aadhaar not 12 digits,High,Automated,Backend API: C1_OwnerSetupTest; Backend unit: KycRulesTest
+TC-KYC-004,Owner identity check (KYC),Aadhaar empty,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-005,Owner identity check (KYC),PAN format,High,Automated,Backend API: C1_OwnerSetupTest; Backend unit: KycRulesTest
+TC-KYC-006,Owner identity check (KYC),UPI format,High,Automated,Backend API: C1_OwnerSetupTest; Backend unit: KycRulesTest
+TC-KYC-007,Owner identity check (KYC),Name missing,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-008,Owner identity check (KYC),File type not allowed,High,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-009,Owner identity check (KYC),PDF allowed for ID,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-010,Owner identity check (KYC),File over 5 MB,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-011,Owner identity check (KYC),No file chosen,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-012,Owner identity check (KYC),Aadhaar masked,High,Automated,Backend API: C1_OwnerSetupTest; Backend unit: KycRulesTest
+TC-KYC-013,Owner identity check (KYC),ID files deleted after verification,High,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-014,Owner identity check (KYC),Re-submit after rejection,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-015,Owner identity check (KYC),Another owner's documents,High,Automated,Backend API: C1_OwnerSetupTest
+TC-KYC-016,Owner identity check (KYC),Consent version saved,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-001,Owner library listing,Add library before KYC,High,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-002,Owner library listing,Add library,High,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-003,Owner library listing,Second library refused,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-004,Owner library listing,Name empty or over 80 characters,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-005,Owner library listing,Price per hour limits,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-006,Owner library listing,Price per hour Rs 1 and Rs 5000,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-007,Owner library listing,Map location required,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-008,Owner library listing,Week discount over 60%,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-009,Owner library listing,Month discount over 70%,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-010,Owner library listing,Tour URL format,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-011,Owner library listing,Edit an approved library,High,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-012,Owner library listing,Edit a rejected library,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-013,Owner library listing,Edit another owner's library,High,Automated,Backend API: C1_OwnerSetupTest
+TC-OLB-014,Owner library listing,Open 24x7 hides hours,Low,Automated,Browser: 06-more.spec.ts
+TC-MED-001,Photos & 360 images,Upload photos,High,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-002,Photos & 360 images,Photo limit 12,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-003,Photos & 360 images,Upload a 360 image,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-004,Photos & 360 images,360 image limit 3,Low,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-005,Photos & 360 images,Wrong file type,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-006,Photos & 360 images,Delete a photo,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-007,Photos & 360 images,Delete another owner's photo,High,Automated,Backend API: C1_OwnerSetupTest
+TC-MED-008,Photos & 360 images,Script inside an image name,Medium,Automated,Backend API: C1_OwnerSetupTest
+TC-SEA-001,Seat manager,Generate seats,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-002,Seat manager,Rows/seats limits,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-003,Seat manager,First row must be a letter,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-004,Seat manager,Select several seats and bulk edit,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-005,Seat manager,Price multiplier limits,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-006,Seat manager,Deactivate a seat,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-007,Seat manager,Delete seats with no bookings,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-008,Seat manager,Delete a seat that has bookings,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-009,Seat manager,Women-only seat,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-SEA-010,Seat manager,Live occupancy view,Medium,Automated,Backend API: C2_SeatsPricingOffersTest; Browser: 04-owner-admin.spec.ts
+TC-PRC-001,Pricing,Change base price,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-PRC-002,Pricing,Plan discounts,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-PRC-003,Pricing,Peak pricing,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-PRC-004,Pricing,Weekend pricing,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-PRC-005,Pricing,Peak/weekend above 50%,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-PRC-006,Pricing,Existing bookings keep their price,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-CLS-001,Closures (holidays),Add a closure,High,Automated,Backend API: C2_SeatsPricingOffersTest; Browser: 04-owner-admin.spec.ts
+TC-CLS-002,Closures (holidays),Same date twice,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-CLS-003,Closures (holidays),Wrong date format via API,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-CLS-004,Closures (holidays),Past date,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-CLS-005,Closures (holidays),Re-open a date,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-CLS-006,Closures (holidays),Closure on a date that already has bookings,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-OFR-001,Offers (coupons) by owner,Create a coupon,High,Automated,Backend API: C2_SeatsPricingOffersTest; Browser: 04-owner-admin.spec.ts
+TC-OFR-002,Offers (coupons) by owner,Code format,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-003,Offers (coupons) by owner,Duplicate code,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-004,Offers (coupons) by owner,Percent limits,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-005,Offers (coupons) by owner,Edit a coupon,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-006,Offers (coupons) by owner,Switch a coupon off,Medium,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-007,Offers (coupons) by owner,Delete a coupon,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-008,Offers (coupons) by owner,Edit another owner's coupon,High,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OFR-009,Offers (coupons) by owner,Offers before adding a library,Low,Automated,Backend API: C2_SeatsPricingOffersTest
+TC-OBK-001,Owner bookings & desk work,Bookings list for a date,High,Automated,Backend API: C3_OwnerDeskMoneyTest; Browser: 04-owner-admin.spec.ts
+TC-OBK-002,Owner bookings & desk work,Change date,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-003,Owner bookings & desk work,Check in by code,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-004,Owner bookings & desk work,Unknown booking code,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-005,Owner bookings & desk work,Code from another library,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-006,Owner bookings & desk work,Mark paid,High,Automated,Backend API: C3_OwnerDeskMoneyTest; Browser: 04-owner-admin.spec.ts
+TC-OBK-007,Owner bookings & desk work,Check out,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-008,Owner bookings & desk work,Check out without check-in,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-009,Owner bookings & desk work,Check in a cancelled booking,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-OBK-010,Owner bookings & desk work,Check in the next day's booking,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-DQR-001,Desk check-in QR poster,Create the desk QR,High,Automated,Backend unit: CheckinCodesTest; Backend API: C3_OwnerDeskMoneyTest; Browser: 04-owner-admin.spec.ts
+TC-DQR-002,Desk check-in QR poster,Print the poster,Medium,Automated,Browser: 06-more.spec.ts
+TC-DQR-003,Desk check-in QR poster,Rotate the code,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-DQR-004,Desk check-in QR poster,Keep current code,Low,Automated,Browser: 06-more.spec.ts
+TC-DQR-005,Desk check-in QR poster,QR content,Low,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ERN-001,Earnings & bank account,Earnings summary,High,Automated,Backend API: C3_OwnerDeskMoneyTest; Browser: 04-owner-admin.spec.ts
+TC-ERN-002,Earnings & bank account,Commission calculation,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ERN-003,Earnings & bank account,Add bank account,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ERN-004,Earnings & bank account,Account number length,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ERN-005,Earnings & bank account,IFSC format,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ERN-006,Earnings & bank account,Holder name empty,Low,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-INS-001,Insights,Insights page,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-INS-002,Insights,Insights with no bookings,Low,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ORV-001,Reviews (owner),See reviews,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ORV-002,Reviews (owner),Reply to a review,Medium,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ORV-003,Reviews (owner),Empty reply,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-ORV-004,Reviews (owner),Reply to another library's review,High,Automated,Backend API: C3_OwnerDeskMoneyTest
+TC-ADH-001,Admin home & analytics,Admin home,High,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-ADH-002,Admin home & analytics,Stats are correct,High,Automated,Backend API: D1_AdminTest
+TC-ADH-003,Admin home & analytics,Empty platform,Low,Manual,
+TC-APR-001,Library approvals & KYC review,Pending list,High,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-APR-002,Library approvals & KYC review,View owner documents,High,Automated,Backend API: D1_AdminTest
+TC-APR-003,Library approvals & KYC review,Verify KYC,High,Automated,Backend API: F1_MoreCoverageTest
+TC-APR-004,Library approvals & KYC review,Reject KYC with reason,High,Automated,Backend API: D1_AdminTest
+TC-APR-005,Library approvals & KYC review,Approve library,High,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-APR-006,Library approvals & KYC review,Approve without KYC,High,Automated,Backend API: D1_AdminTest
+TC-APR-007,Library approvals & KYC review,Reject library with reason,High,Automated,Backend API: D1_AdminTest
+TC-APR-008,Library approvals & KYC review,Suspend a library,High,Automated,Backend API: D1_AdminTest
+TC-APR-009,Library approvals & KYC review,Re-approve a suspended library,Medium,Automated,Backend API: D1_AdminTest
+TC-APR-010,Library approvals & KYC review,Set commission for one library,Medium,Automated,Backend API: D1_AdminTest
+TC-APR-011,Library approvals & KYC review,Commission over 40%,Medium,Automated,Backend API: D1_AdminTest
+TC-APR-012,Library approvals & KYC review,Boost a library,Low,Automated,Backend API: D1_AdminTest
+TC-APR-013,Library approvals & KYC review,Owner with no documents,Low,Automated,Backend API: D1_AdminTest
+TC-USR-001,Users,User list,High,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-USR-002,Users,Search users,Medium,Manual,
+TC-USR-003,Users,Block a student,High,Automated,Backend API: D1_AdminTest
+TC-USR-004,Users,Unblock a student,High,Automated,Backend API: D1_AdminTest
+TC-USR-005,Users,Block an owner,Medium,Automated,Backend API: D1_AdminTest
+TC-USR-006,Users,Block an admin,Medium,Automated,Backend API: D1_AdminTest
+TC-MNY-001,"Money: commission, cashback, transactions, refunds",Platform commission,High,Automated,Backend API: D1_AdminTest
+TC-MNY-002,"Money: commission, cashback, transactions, refunds",Wallet cashback,Medium,Automated,Backend API: D1_AdminTest
+TC-MNY-003,"Money: commission, cashback, transactions, refunds",Cashback over 10%,Medium,Automated,Backend API: D1_AdminTest
+TC-MNY-004,"Money: commission, cashback, transactions, refunds",Transactions list,High,Automated,Backend API: D1_AdminTest
+TC-MNY-005,"Money: commission, cashback, transactions, refunds",Refunds due,High,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-MNY-006,"Money: commission, cashback, transactions, refunds",Mark refund sent,High,Automated,Backend API: D1_AdminTest
+TC-MNY-007,"Money: commission, cashback, transactions, refunds",Mark refund sent twice,Medium,Automated,Backend API: D1_AdminTest
+TC-MNY-008,"Money: commission, cashback, transactions, refunds",Refund for a booking with nothing due,Low,Automated,Backend API: D1_AdminTest
+TC-RSK-001,Risk alerts,Too many cancellations,Medium,Automated,Backend API: D1_AdminTest
+TC-RSK-002,Risk alerts,No-shows,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-RSK-003,Risk alerts,Seat hoarding,Medium,Automated,Backend API: D1_AdminTest
+TC-RSK-004,Risk alerts,Unpaid completed visits,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-RSK-005,Risk alerts,High library cancellation rate,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-RSK-006,Risk alerts,Low rating,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-RSK-007,Risk alerts,Mark an alert handled,Medium,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-RSK-008,Risk alerts,Open link from alert,Low,Automated,Browser: 06-more.spec.ts
+TC-RNK-001,Ranking,Ranking list,Low,Automated,Backend API: D1_AdminTest
+TC-RPT-001,Reports (CSV),Download bookings CSV,Medium,Automated,Backend API: D1_AdminTest; Browser: 04-owner-admin.spec.ts
+TC-RPT-002,Reports (CSV),"Transactions, libraries, users CSV",Medium,Automated,Backend API: D1_AdminTest
+TC-RPT-003,Reports (CSV),Unknown report,Low,Automated,Backend API: D1_AdminTest
+TC-RPT-004,Reports (CSV),Non-admin downloads a report,High,Automated,Backend API: D1_AdminTest
+TC-ASP-001,Support (admin),Tickets list,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-ASP-002,Support (admin),Reply and change status,Medium,Automated,Backend API: B7_StudyNotifySupportTest
+TC-DEM-001,Demo mode,Open the demo,High,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-DEM-002,Demo mode,Start as student,High,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-DEM-003,Demo mode,Book in demo,High,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-DEM-004,Demo mode,Demo does not touch real data,High,Automated,Browser: 06-more.spec.ts
+TC-DEM-005,Demo mode,Demo self check-in,Low,Automated,Browser: 06-more.spec.ts
+TC-DEM-006,Demo mode,Demo online payment,Low,Manual,
+TC-DEM-007,Demo mode,Switch role in demo,Medium,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-DEM-008,Demo mode,Exit demo,High,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-DEM-009,Demo mode,Demo is per tab,Medium,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-PRV-001,Privacy & legal,Privacy page,Medium,Automated,Browser: 02-auth-ui.spec.ts
+TC-PRV-002,Privacy & legal,KYC consent text links to privacy,Low,Automated,Browser: 06-more.spec.ts
+TC-SEC-001,Security,API without token,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-002,Security,Tampered token,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-003,Security,Role check on owner API,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-004,Security,Role check on admin API,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-005,Security,Payments API needs a student,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-006,Security,Webhook is public but signed,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-007,Security,Read another user's data by id (IDOR),High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-008,Security,XSS in text fields,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-009,Security,SQL injection,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-010,Security,NoSQL injection in login,High,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-011,Security,CORS,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-012,Security,Security headers,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-013,Security,Missing or blank JWT secret refused,High,Automated,Backend unit: JwtServiceTest
+TC-SEC-014,Security,Short JWT secret,Medium,Automated,Backend unit: JwtServiceTest
+TC-SEC-015,Security,Upload path traversal,High,Automated,Backend API: C1_OwnerSetupTest
+TC-SEC-016,Security,Rate limit on code requests,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-SEC-017,Security,Passwords never returned,High,Automated,Backend unit: OtpCodesTest; Backend API: E1_SecurityDataTest
+TC-SEC-018,Security,HTTPS when enabled,Low,Manual,
+TC-DB-001,Database & data integrity,Students stored in MongoDB,High,Automated,Backend API: E1_SecurityDataTest
+TC-DB-002,Database & data integrity,"Staff, libraries, bookings in SQLite",High,Automated,Backend API: E1_SecurityDataTest
+TC-DB-003,Database & data integrity,One seat hold per seat/date/part,High,Automated,Backend API: E1_SecurityDataTest
+TC-DB-004,Database & data integrity,Holds released on cancel,High,Automated,Backend API: E1_SecurityDataTest
+TC-DB-005,Database & data integrity,7-day pass creates 7 holds,Medium,Automated,Backend unit: BookingRulesTest; Backend API: E1_SecurityDataTest
+TC-DB-006,Database & data integrity,Optimistic locking,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-DB-007,Database & data integrity,Restart keeps data,High,Manual,
+TC-DB-008,Database & data integrity,Schema upgrade on old database,High,Automated,Backend API: F1_MoreCoverageTest
+TC-DB-009,Database & data integrity,MongoDB down,Medium,Manual,
+TC-DB-010,Database & data integrity,Demo libraries removed,Low,Automated,Backend unit: SampleDataCleanerTest
+TC-CON-001,Concurrency (two users at once),Two students book the same seat at the same moment,High,Automated,Backend API: E1_SecurityDataTest
+TC-CON-002,Concurrency (two users at once),Same seat via 20 parallel API calls,High,Automated,Backend API: E1_SecurityDataTest
+TC-CON-003,Concurrency (two users at once),Wallet double spend,High,Automated,Backend API: E1_SecurityDataTest
+TC-CON-004,Concurrency (two users at once),Cancel and check-in at the same time,Medium,Automated,Backend API: F1_MoreCoverageTest
+TC-JOB-001,Scheduled jobs,Expire unpaid online bookings,High,Automated,Backend API: F1_MoreCoverageTest
+TC-JOB-002,Scheduled jobs,Paid booking not expired,High,Automated,Backend API: F1_MoreCoverageTest
+TC-UI-001,Look & feel,Consistent style,Medium,Automated,Unit: more.test.ts
+TC-UI-002,Look & feel,Bottom dock navigation,High,Automated,Browser: 04-owner-admin.spec.ts; Browser: 03-student.spec.ts
+TC-UI-003,Look & feel,Dark mode on every page,Medium,Automated,Browser: 06-more.spec.ts
+TC-UI-004,Look & feel,Loading states,Medium,Automated,Browser: 06-more.spec.ts
+TC-UI-005,Look & feel,Empty states,Low,Automated,Browser: 06-more.spec.ts
+TC-UI-006,Look & feel,Toasts and errors,Low,Automated,Browser: 06-more.spec.ts
+TC-UI-007,Look & feel,Sheets (bottom panels),Low,Automated,Browser: 06-more.spec.ts
+TC-CMP-001,Devices & browsers,Chrome desktop,High,Automated,Browser: 06-more.spec.ts
+TC-CMP-002,Devices & browsers,Edge and Firefox,Medium,Manual,
+TC-CMP-003,Devices & browsers,Safari / iPhone,Medium,Manual,
+TC-CMP-004,Devices & browsers,Android Chrome,High,Manual,
+TC-CMP-005,Devices & browsers,Small phone 360 px,High,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-CMP-006,Devices & browsers,Tablet and desktop,Medium,Automated,Browser: 06-more.spec.ts
+TC-CMP-007,Devices & browsers,Zoom 200%,Low,Automated,Browser: 06-more.spec.ts
+TC-ACC-001,Accessibility,Keyboard only,Medium,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-ACC-002,Accessibility,Screen reader labels,Medium,Automated,Browser: 05-demo-and-layout.spec.ts
+TC-ACC-003,Accessibility,Colour contrast,Low,Manual,
+TC-ACC-004,Accessibility,Images have alt text,Low,Automated,Browser: 06-more.spec.ts
+TC-PRF-001,Performance,First load time,Medium,Manual,
+TC-PRF-002,Performance,Explore with 100 libraries,Medium,Manual,
+TC-PRF-003,Performance,API response time,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-PRF-004,Performance,50 users booking,Low,Automated,Backend API: F1_MoreCoverageTest
+TC-ERR-001,Errors & network problems,Backend stopped,High,Automated,Browser: 06-more.spec.ts
+TC-ERR-002,Errors & network problems,Internet drops during booking,Medium,Automated,Browser: 06-more.spec.ts
+TC-ERR-003,Errors & network problems,Server error message,Medium,Automated,Browser: 06-more.spec.ts
+TC-ERR-004,Errors & network problems,Validation errors shown on the form,Medium,Automated,Browser: 06-more.spec.ts
+TC-DEP-001,Setup & configuration,Health check,Medium,Automated,Backend API: E1_SecurityDataTest
+TC-DEP-002,Setup & configuration,Fresh install,High,Manual,
+TC-DEP-003,Setup & configuration,Automated backend tests,High,Manual,
+TC-DEP-004,Setup & configuration,Automated frontend tests,Medium,Manual,
+TC-DEP-005,Setup & configuration,Production build,High,Manual,
+TC-PORT-001,Separate apps & admin port,Admin API refused on port 8080,High,Automated,Backend unit: AdminPortFilterTest
+TC-PORT-002,Separate apps & admin port,Admin API works on port 8082,High,Automated,Backend unit: AdminPortFilterTest
+TC-PORT-003,Separate apps & admin port,"Login, profile and other APIs on both ports",High,Automated,Backend unit: AdminPortFilterTest
+TC-PORT-004,Separate apps & admin port,Look-alike paths not blocked,Low,Automated,Backend unit: AdminPortFilterTest
+TC-PORT-005,Separate apps & admin port,ADMIN_PORT=0 = one port,Medium,Automated,Backend unit: AdminPortFilterTest
+TC-PORT-006,Separate apps & admin port,Each app serves only its role,High,Automated,Unit: appRole.test.ts
+TC-PORT-007,Separate apps & admin port,Unknown VITE_APP_ROLE,Low,Automated,Unit: appRole.test.ts
+TC-PORT-008,Separate apps & admin port,Own port / own address per app,Medium,Automated,Unit: appRole.test.ts
+TC-PORT-009,Separate apps & admin port,Owner app welcome,High,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-010,Separate apps & admin port,Owner app has no student/admin pages,High,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-011,Separate apps & admin port,Owner app: other login addresses,Medium,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-012,Separate apps & admin port,Owner app demo,Low,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-013,Separate apps & admin port,Admin app,High,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-014,Separate apps & admin port,Student app,High,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-015,Separate apps & admin port,Student account in the owner app,Medium,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-016,Separate apps & admin port,Owner account in the admin app,High,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-017,Separate apps & admin port,Running server: admin API 404 on the main port,High,Automated,Backend API: G1_ProductionModeTest
+TC-PORT-018,Separate apps & admin port,Running server: admin API on the admin port,High,Automated,Backend API: G1_ProductionModeTest
+TC-PORT-019,Separate apps & admin port,Running server: login and profile on the admin port,Medium,Automated,Backend API: G1_ProductionModeTest
+TC-PORT-020,Separate apps & admin port,Admin port is no back door,High,Automated,Backend API: G1_ProductionModeTest
+TC-PORT-021,Separate apps & admin port,Owner app: leaving the demo,Low,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-022,Separate apps & admin port,Admin app sign-up asks for the invite code,Medium,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-023,Separate apps & admin port,Privacy notice in every app,Low,Automated,Browser: 07-role-apps.spec.ts
+TC-PORT-024,Separate apps & admin port,Owner app: unknown address,Low,Automated,Browser: 07-role-apps.spec.ts
+TC-PRD-001,Production safety (real server),Admin sign-up open on a laptop,Low,Automated,Backend unit: ProductionChecksTest
+TC-PRD-002,Production safety (real server),Admin sign-up closed with default code on a server,High,Automated,Backend unit: ProductionChecksTest
+TC-PRD-003,Production safety (real server),Secret invite code opens admin sign-up,High,Automated,Backend unit: ProductionChecksTest
+TC-PRD-004,Production safety (real server),Weak first-admin password refused,High,Automated,Backend unit: ProductionChecksTest
+TC-PRD-005,Production safety (real server),Strong first-admin password,High,Automated,Backend unit: ProductionChecksTest
+TC-PRD-006,Production safety (real server),Start-up warnings,Medium,Automated,Backend unit: ProductionChecksTest
+TC-PRD-007,Production safety (real server),Demo logins blocked on a server,High,Automated,Backend unit: ProductionChecksTest
+TC-PRD-008,Production safety (real server),Real server: no demo logins,High,Automated,Backend API: G1_ProductionModeTest
+TC-PRD-009,Production safety (real server),Real server: first admin logs in,High,Automated,Backend API: G1_ProductionModeTest
+TC-PRD-010,Production safety (real server),Real server: admin sign-up refused over the API,High,Automated,Backend API: G1_ProductionModeTest
+TC-PRD-011,Production safety (real server),Real server: students and owners can sign up,High,Automated,Backend API: G1_ProductionModeTest
+TC-PRD-012,Production safety (real server),Real server: health check without details,Medium,Automated,Backend API: G1_ProductionModeTest
+TC-PRD-013,Production safety (real server),Several-server warnings,Medium,Automated,Backend unit: ProductionChecksTest
+TC-BAK-001,Database backups,Backup is a full copy,High,Automated,Backend unit: DatabaseBackupTest
+TC-BAK-002,Database backups,Only the newest copies kept,Medium,Automated,Backend unit: DatabaseBackupTest
+TC-BAK-003,Database backups,Failed backup does not stop the server,Medium,Automated,Backend unit: DatabaseBackupTest
+TC-BAK-004,Database backups,Real server: backup at start,High,Automated,Backend API: G1_ProductionModeTest
+TC-DPL-001,Deployed site (after DEPLOY.md),Backend up on the internet,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-002,Deployed site (after DEPLOY.md),Backend in production mode,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-003,Deployed site (after DEPLOY.md),Each app address opens,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-004,Deployed site (after DEPLOY.md),Refreshing a deep page works,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-005,Deployed site (after DEPLOY.md),Apps reach the backend through /api,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-006,Deployed site (after DEPLOY.md),Security headers on the apps,Medium,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-007,Deployed site (after DEPLOY.md),http goes to https,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-008,Deployed site (after DEPLOY.md),No demo logins on the live site,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-009,Deployed site (after DEPLOY.md),Admin sign-up closed with the default code,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-010,Deployed site (after DEPLOY.md),Admin API needs a login,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-011,Deployed site (after DEPLOY.md),CORS only for your apps,Medium,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-012,Deployed site (after DEPLOY.md),Backend security headers,Medium,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-013,Deployed site (after DEPLOY.md),First admin on the live site,High,After deploying,Deploy check: smoke-test.mjs
+TC-DPL-014,Deployed site (after DEPLOY.md),Data survives a redeploy,High,Manual,
+TC-DPL-015,Deployed site (after DEPLOY.md),Backups on the server disk,High,Manual,
+TC-DPL-016,Deployed site (after DEPLOY.md),Restore from a backup,Medium,Manual,
+TC-DPL-017,Deployed site (after DEPLOY.md),Login code email arrives,High,Manual,
+TC-DPL-018,Deployed site (after DEPLOY.md),Razorpay test payment live,High,Manual,
+TC-DPL-019,Deployed site (after DEPLOY.md),Location and camera on a phone,High,Manual,
+TC-DPL-020,Deployed site (after DEPLOY.md),Students saved in the right Atlas database,Medium,Manual,
+TC-DPL-021,Deployed site (after DEPLOY.md),Admin sign-up with the generated invite code,Medium,Manual,
+TC-DPL-022,Deployed site (after DEPLOY.md),Links between the live apps,Medium,Manual,
+TC-DPL-023,Deployed site (after DEPLOY.md),ADMIN_PASSWORD removed after the first start,Medium,Manual,
+TC-DPL-024,Deployed site (after DEPLOY.md),Start-up log is clean,Medium,Manual,
+TC-TOK-001,Refresh tokens (staying logged in),Login sets the refresh cookie,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-002,Refresh tokens (staying logged in),Refresh gives a new token,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-003,Refresh tokens (staying logged in),Refresh without the cookie,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-004,Refresh tokens (staying logged in),Stolen old token used again,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-005,Refresh tokens (staying logged in),Two tabs refresh together,Medium,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-006,Refresh tokens (staying logged in),Log out ends the login,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-007,Refresh tokens (staying logged in),Blocked account cannot refresh,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-TOK-008,Refresh tokens (staying logged in),Only a hash is stored,Medium,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-001,Do-it-once keys (double taps on money),Top-up sent twice with one key,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-002,Do-it-once keys (double taps on money),Booking sent twice with one key,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-003,Do-it-once keys (double taps on money),"Same key, different request",High,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-004,Do-it-once keys (double taps on money),No key: old behaviour,Medium,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-005,Do-it-once keys (double taps on money),Keys belong to one user,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-006,Do-it-once keys (double taps on money),Bad key refused,Low,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-007,Do-it-once keys (double taps on money),Refused request remembered,Medium,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-008,Do-it-once keys (double taps on money),Ten taps at once,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-IDM-009,Do-it-once keys (double taps on money),App: new key per tap,Medium,Automated,Unit: idempotency.test.ts
+TC-IDM-010,Do-it-once keys (double taps on money),App: key kept only on a dropped connection,High,Automated,Unit: idempotency.test.ts
+TC-SCL-001,Scale-ready backend (cloud),PAN stored encrypted,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-002,Scale-ready backend (cloud),Coupon count exact under load,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-003,Scale-ready backend (cloud),Wallet limit under parallel top-ups,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-004,Scale-ready backend (cloud),Health probes,High,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-005,Scale-ready backend (cloud),Request id on every answer,Medium,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-006,Scale-ready backend (cloud),Health names the SQL database,Low,Automated,Backend API: H1_ScaleSafetyTest
+TC-SCL-007,Scale-ready backend (cloud),DATABASE_URL becomes JDBC,High,Automated,Backend unit: PostgresSupportTest
+TC-SCL-008,Scale-ready backend (cloud),No database setting = SQLite,High,Automated,Backend unit: PostgresSupportTest
+TC-SCL-009,Scale-ready backend (cloud),DB_URL switches on PostgreSQL,High,Automated,Backend unit: PostgresSupportTest
+TC-SCL-010,Scale-ready backend (cloud),Render / Heroku / Railway address,Medium,Automated,Backend unit: PostgresSupportTest
+TC-SCL-011,Scale-ready backend (cloud),Migrations match the entities,High,Automated,Backend unit: PostgresSchemaTest
+TC-SCL-012,Scale-ready backend (cloud),Encrypted value round trip,High,Automated,Backend unit: FieldCryptoTest
+TC-SCL-013,Scale-ready backend (cloud),Random nonce,Medium,Automated,Backend unit: FieldCryptoTest
+TC-SCL-014,Scale-ready backend (cloud),Old plain values still readable,Medium,Automated,Backend unit: FieldCryptoTest
+TC-SCL-015,Scale-ready backend (cloud),Wrong key,High,Automated,Backend unit: FieldCryptoTest
+TC-SCL-016,Scale-ready backend (cloud),Development key refused on a server,High,Automated,Backend unit: FieldCryptoTest
+TC-SCL-017,Scale-ready backend (cloud),Local file store,Medium,Automated,Backend unit: LocalBlobStoreTest
+TC-SCL-018,Scale-ready backend (cloud),S3 object names,Low,Automated,Backend unit: LocalBlobStoreTest
+TC-SCL-019,Scale-ready backend (cloud),Shared rate-limit store,High,Automated,Backend unit: RedisRateLimitStoreTest
+TC-SCL-020,Scale-ready backend (cloud),Redis: 4th try refused,High,Automated,Backend unit: RedisRateLimitStoreTest
+TC-SCL-021,Scale-ready backend (cloud),Redis: window passes,Medium,Automated,Backend unit: RedisRateLimitStoreTest
+TC-SCL-022,Scale-ready backend (cloud),Wrong REDIS_URL,Medium,Automated,Backend unit: RedisRateLimitStoreTest
+TC-SCL-023,Scale-ready backend (cloud),S3 round trip,High,Automated,Backend unit: S3BlobStoreCloudTest
+TC-SCL-024,Scale-ready backend (cloud),Jobs on one server,Medium,Automated,Backend unit: JobLockTest
+TC-SCL-025,Scale-ready backend (cloud),Same lock on every server,Medium,Automated,Backend unit: JobLockTest
